@@ -15,7 +15,7 @@ The coursework is organised into four phases:
 3. **Phase 3 — Operational Serving and Analytics:** Azure Cosmos DB, Azure Data Explorer (ADX) and a Streamlit dashboard.
 4. **Phase 4 — Applied ML and Generative AI:** AutoML classification, evidence-grounded LLM summarisation, content-safety checks and GitHub Actions.
 
-> **README status: In progress.** The GitHub repository and folder structure exist. No phase has been implemented yet. Update this document as the work progresses, and describe components as completed only after they have been implemented and tested.
+> **README status: In progress.** The GitHub repository and folder structure exist. The Bronze, Silver and Gold scripts for Phase 1 run locally. Azure storage, SCD Type 2 and Phases 2 to 4 are not implemented yet. Update this document as the work progresses, and describe components as completed only after they have been implemented and tested.
 
 ## 2. Student Information
 
@@ -44,7 +44,8 @@ The coursework is organised into four phases:
 | Rows | 9,000 |
 | Columns | 9 |
 | Date accessed | 17 December 2026 |
-| Dataset licence | To be checked on the Kaggle dataset page before submission |
+| Dataset licence | Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/ |
+| Attribution | "Predict Consumer Electronics Sales Dataset" by rabieelkharoua, Kaggle. The raw file is unchanged. Derived and generated columns are described in Section 4. |
 | Nature of the data | Tagged "synthetic" by the publisher on Kaggle (to be confirmed on the page before submission) |
 
 The uploaded archive contained one CSV file. The CSV was inspected directly. It contains 9,000 data records and 9 columns.
@@ -152,7 +153,7 @@ GlobalMart-BigData-Analytics/
 ├── .github/
 │   └── workflows/
 │       └── evaluate.yml      (to be added in Phase 4)
-├── requirements.txt          (to be added in Phase 1)
+├── requirements.txt
 ├── README.md
 └── .gitignore
 ```
@@ -222,11 +223,21 @@ Verify that the downloaded file is `consumer_electronics_sales_data.csv` and ins
 
 ## 8. Execution Guide
 
-This section is not yet complete because the coursework implementation has not started and the script names are not known. After creating the scripts, replace the phase descriptions below with the actual filenames, commands, prerequisites and execution order. Do not present the guidance below as executable commands.
+Only the Phase 1 commands below can be run so far. The other phases will be completed as they are implemented.
 
 ### Phase 1 — Lakehouse and Spark
 
-Document how to run Bronze ingestion, Silver transformation, Gold aggregation, SCD Type 2 and the RDD/DataFrame execution-plan comparison.
+Prerequisites: Java 17, Python 3.12 and the packages in `requirements.txt`. Run these from the repository root, in this order:
+
+```bash
+python phase1_lakehouse/bronze.py
+python phase1_lakehouse/silver.py
+python phase1_lakehouse/gold.py
+```
+
+The Delta tables are written to `data/bronze/`, `data/silver/` and `data/gold/`, which are not committed. Saved results are in `evidence/`.
+
+Still to be documented: SCD Type 2 and the RDD/DataFrame execution-plan comparison.
 
 ### Phase 2 — Streaming
 
