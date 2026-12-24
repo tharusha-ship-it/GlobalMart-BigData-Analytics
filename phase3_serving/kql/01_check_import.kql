@@ -1,6 +1,6 @@
 // Imported record count. Expected: 9,000 records and 9,000 products.
 ElectronicsSales
 | summarize records = count(),
-            products = dcount(product_id, 4),
+            products = count_distinct(product_id),
             first_event = min(event_timestamp),
             last_event = max(event_timestamp)
