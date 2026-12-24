@@ -1,0 +1,10 @@
+// Run in Application Insights > Logs. Shows each alert once, even if the
+// function read the same window more than once.
+traces
+| where message has "low_satisfaction_alert"
+| extend alert = parse_json(message)
+| extend alert_id = tostring(alert.alert_id)
+| summarize times_logged = count(), first_seen = min(timestamp),
+            avg_metric_value = take_any(todouble(alert.avg_metric_value))
+    by alert_id
+| order by first_seen asc

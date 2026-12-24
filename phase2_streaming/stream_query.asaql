@@ -1,0 +1,12 @@
+-- Azure Stream Analytics query: one summary per category every 10 seconds.
+-- [shopping-events] is the input name (Event Hubs).
+-- [streaming-sink] is the output name (ADLS Gen2, line-separated JSON).
+SELECT
+    category,
+    System.Timestamp() AS WindowEnd,
+    COUNT(*) AS EventVolume,
+    AVG(metric_value) AS AvgMetricValue,
+    MAX(latency_ms) AS MaxLatencyMs
+INTO [streaming-sink]
+FROM [shopping-events] TIMESTAMP BY event_timestamp
+GROUP BY category, TumblingWindow(second, 10)

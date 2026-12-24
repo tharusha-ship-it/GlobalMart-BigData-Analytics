@@ -241,7 +241,20 @@ Still to be documented: SCD Type 2 and the RDD/DataFrame execution-plan comparis
 
 ### Phase 2 — Streaming
 
-Document how to configure and run the event producer, Event Hubs, Stream Analytics job and Blob-triggered Azure Function. Include the required environment variables without exposing their values.
+Status: the code is written. The Azure services are not set up yet.
+
+```bash
+python phase2_streaming/producer.py --dry-run --seconds 5
+python phase2_streaming/producer.py
+```
+
+The first command prints events without using Azure. The second sends them to Event Hubs and needs a `.env` file (copy `.env.example` and fill in your own values).
+
+- **Simulated data:** products and satisfaction scores come from the Kaggle file. The event type, latency, event ID and event time are generated with seed 20241159. Every event ID starts with `sim-`, and each message carries the property `data_origin = simulated`.
+- **Event type rules (view / cart / purchase):** 80% / 20% / 0% when `PurchaseIntent` is 0, and 50% / 30% / 20% when it is 1.
+- **Latency rule:** 95% of events take 80 to 600 ms, and 5% take 1,000 to 3,000 ms.
+- **Event time:** evenly spaced from the replay start, which is recorded in `evidence/phase2_replay_log.jsonl`.
+- **Alert rule:** `AvgMetricValue` below 0. This is a coursework threshold, not a real policy.
 
 ### Phase 3 — Serving and Dashboard
 
