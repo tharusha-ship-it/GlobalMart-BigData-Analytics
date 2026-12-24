@@ -15,7 +15,7 @@ The coursework is organised into four phases:
 3. **Phase 3 — Operational Serving and Analytics:** Azure Cosmos DB, Azure Data Explorer (ADX) and a Streamlit dashboard.
 4. **Phase 4 — Applied ML and Generative AI:** AutoML classification, evidence-grounded LLM summarisation, content-safety checks and GitHub Actions.
 
-> **README status: In progress.** The GitHub repository and folder structure exist. The Bronze, Silver and Gold scripts for Phase 1 run locally. Azure storage, SCD Type 2 and Phases 2 to 4 are not implemented yet. Update this document as the work progresses, and describe components as completed only after they have been implemented and tested.
+> **README status: In progress.** The GitHub repository and folder structure exist. Phase 1, the KQL queries and the dashboard have been run. The code for Phase 2, Cosmos DB and Phase 4 is written but has not been run in Azure yet. Update this document as the work progresses, and describe components as completed only after they have been implemented and tested.
 
 ## 2. Student Information
 
@@ -137,7 +137,7 @@ Use `ProductPrice` as the ODD-track `scd_value` to demonstrate product price his
 
 ## 5. Repository Structure
 
-The folders below have been created. Scripts will be added to them phase by phase.
+The folders below have been created. Each phase folder holds its own scripts.
 
 ```text
 GlobalMart-BigData-Analytics/
@@ -149,10 +149,11 @@ GlobalMart-BigData-Analytics/
 ├── phase2_streaming/
 ├── phase3_serving/
 ├── phase4_mlops/
+├── tests/
 ├── evidence/
 ├── .github/
 │   └── workflows/
-│       └── evaluate.yml      (to be added in Phase 4)
+│       └── evaluate.yml
 ├── requirements.txt
 ├── README.md
 └── .gitignore
@@ -223,7 +224,7 @@ Verify that the downloaded file is `consumer_electronics_sales_data.csv` and ins
 
 ## 8. Execution Guide
 
-Only the Phase 1 commands below can be run so far. The other phases will be completed as they are implemented.
+Run every command from the repository root. Scripts with a `--dry-run` option can be checked without Azure.
 
 ### Phase 1 — Lakehouse and Spark
 
@@ -233,11 +234,11 @@ Prerequisites: Java 17, Python 3.12 and the packages in `requirements.txt`. Run 
 python phase1_lakehouse/bronze.py
 python phase1_lakehouse/silver.py
 python phase1_lakehouse/gold.py
+python phase1_lakehouse/scd2.py
+python phase1_lakehouse/execution_plans.py
 ```
 
 The Delta tables are written to `data/bronze/`, `data/silver/` and `data/gold/`, which are not committed. Saved results are in `evidence/`.
-
-Still to be documented: SCD Type 2 and the RDD/DataFrame execution-plan comparison.
 
 ### Phase 2 — Streaming
 
@@ -258,13 +259,33 @@ The first command prints events without using Azure. The second sends them to Ev
 
 ### Phase 3 — Serving and Dashboard
 
-Document how to populate/query Cosmos DB, run the ADX KQL scripts and launch the Streamlit dashboard. If the dashboard uses exported Gold Parquet after cloud-resource teardown, explain that path.
+```bash
+python phase3_serving/export_data.py
+python phase3_serving/cosmos_load.py --dry-run
+python phase3_serving/cosmos_load.py
+python phase3_serving/cosmos_benchmark.py
+python -m streamlit run phase3_serving/app.py
+```
+
+- **Cosmos DB:** `cosmos_load.py` loads 1,000 products (200 per category, chosen with seed 20241159). `cosmos_benchmark.py` records the Request Units that Azure reports for three kinds of read.
+- **Dashboard:** it reads Cosmos DB when `COSMOS_ENDPOINT` and `COSMOS_KEY` are set in `.env`. When they are empty it reads `phase3_serving/data/gold_products.parquet`, so it still works after the cloud resources are deleted.
+- **Data Explorer:** run the files in `phase3_serving/kql/` in number order, after loading `phase3_serving/data/silver_for_adx.csv`.
 
 ### Phase 4 — ML, LLM and CI
 
-Document how to run the AutoML experiment, execute `llm_inference.py`, perform the content-safety tests and run the GitHub Actions workflow.
+```bash
+python phase4_mlops/prepare_automl_data.py
+python phase4_mlops/llm_inference.py --dry-run
+python phase4_mlops/llm_inference.py
+python phase4_mlops/content_safety_test.py
+ruff check .
+pytest
+```
 
-> Do not leave generic commands in this section as if they were executable. Replace this guidance with commands that match your actual code.
+- **AutoML data:** 7,200 training rows and 1,800 test rows, split so that both keep the same share of buyers. `ProductID` is left out.
+- **Summary script:** the model's answer is saved only if it matches the JSON schema and every number in it appears in the evidence.
+- **Safety test:** eight prompts written for this test, one benign and one adversarial in each of four categories.
+- **GitHub Actions:** `.github/workflows/evaluate.yml` runs the style check and the tests on every push. It needs no Azure keys.
 
 ## 9. Configuration and Security
 

@@ -1,6 +1,6 @@
 """GlobalMart product dashboard.
 
-Reads Cosmos DB when COSMOS_ENDPOINT and COSMOS_KEY are set. Otherwise it
+Reads Cosmos DB when COSMOS_ENDPOINT and COSMOS_KEY are in .env. Otherwise it
 reads the exported Gold file, so it still works after the cloud is deleted.
 """
 import os
@@ -9,6 +9,9 @@ from pathlib import Path
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 GOLD_FILE = Path(__file__).resolve().parent / "data" / "gold_products.parquet"
 COLUMNS = ["product_id", "category", "primary_metric",

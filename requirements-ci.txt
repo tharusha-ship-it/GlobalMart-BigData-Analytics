@@ -1,0 +1,9 @@
+# Small set of packages for the automatic checks (no Spark needed).
+azure-eventhub==5.15.1
+azure-functions==1.26.0
+jsonschema==4.26.0
+pandas==3.1.2
+pyarrow==26.0.1
+pytest==9.2.0
+python-dotenv==1.2.4
+ruff==0.17.8

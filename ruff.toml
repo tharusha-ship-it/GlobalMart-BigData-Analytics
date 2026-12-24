@@ -1,0 +1,3 @@
+# Code style rules: E and W = layout, F = mistakes such as unused names.
+line-length = 88
+lint.select = ["E", "F", "W"]

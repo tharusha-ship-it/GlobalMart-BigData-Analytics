@@ -6,3 +6,10 @@ streamlit==1.69.0
 plotly==7.3.0
 azure-eventhub==5.15.1
 python-dotenv==1.2.4
+azure-functions==1.26.0
+azure-cosmos==4.17.2
+azure-ai-contentsafety==1.0.0
+openai==3.76.1
+jsonschema==4.26.0
+pytest==9.2.0
+ruff==0.17.8
