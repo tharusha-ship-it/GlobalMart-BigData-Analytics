@@ -1,0 +1,10 @@
+// Query 2 (Search)
+// summary_context is GENERATED text, not a customer review.
+// has_any looks for whole words. Data Explorer keeps an index of words that
+// have three or more characters, so "Sony" and "Laptops" can use the index.
+// A two-letter word such as "HP" still works, but the text must be scanned.
+ElectronicsSales
+| where summary_context has_any ("Sony", "Laptops")
+| summarize matches = count(), mean_satisfaction = round(avg(secondary_metric), 3)
+    by brand, category
+| order by matches desc

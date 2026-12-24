@@ -1,0 +1,12 @@
+// Run this once, before loading silver_for_adx.csv.
+.create-merge table ElectronicsSales (
+    record_id: string,
+    product_id: string,
+    category: string,
+    brand: string,
+    primary_metric: real,
+    secondary_metric: real,
+    target_label: int,
+    event_timestamp: datetime,
+    summary_context: string
+)

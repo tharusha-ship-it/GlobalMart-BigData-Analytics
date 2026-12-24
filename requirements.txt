@@ -1,2 +1,6 @@
 pyspark==4.0.1
 delta-spark==4.0.0
+pandas==3.1.2
+pyarrow==26.0.1
+streamlit==1.69.0
+plotly==7.3.0

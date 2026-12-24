@@ -1,0 +1,8 @@
+// Query 3 (Time series)
+// event_timestamp is SIMULATED: one record every 10 minutes from
+// 2026-01-01. The pattern does not show real shopping behaviour.
+ElectronicsSales
+| summarize records = count() by bin(event_timestamp, 1d), category
+| order by event_timestamp asc
+| render timechart with (title = "Records per day by category (simulated dates)",
+                         xtitle = "Simulated date (UTC)", ytitle = "Records")

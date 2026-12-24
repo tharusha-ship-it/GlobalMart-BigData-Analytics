@@ -1,0 +1,14 @@
+// Query 1 (Aggregation)
+// Price: 95th percentile, in the source's price unit (currency not stated).
+// Satisfaction: mean, on a scale of 1 to 5.
+ElectronicsSales
+| where primary_metric > 0
+| summarize p95_price = percentile(primary_metric, 95),
+            mean_satisfaction = avg(secondary_metric),
+            records = count()
+    by category
+| project category,
+          p95_price = round(p95_price, 2),
+          mean_satisfaction = round(mean_satisfaction, 3),
+          records
+| order by category asc
