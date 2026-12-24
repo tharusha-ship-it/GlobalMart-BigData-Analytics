@@ -1,0 +1,27 @@
+Rows in CSV:    9000
+Rows in Bronze: 9000
+root
+ |-- ProductID: string (nullable = true)
+ |-- ProductCategory: string (nullable = true)
+ |-- ProductBrand: string (nullable = true)
+ |-- ProductPrice: string (nullable = true)
+ |-- CustomerAge: string (nullable = true)
+ |-- CustomerGender: string (nullable = true)
+ |-- PurchaseFrequency: string (nullable = true)
+ |-- CustomerSatisfaction: string (nullable = true)
+ |-- PurchaseIntent: string (nullable = true)
+ |-- ingest_timestamp: timestamp (nullable = true)
+ |-- source_file: string (nullable = true)
+ |-- source_url: string (nullable = true)
+ |-- source_publisher: string (nullable = true)
+
++---------+---------------+------------------+--------------------------+-----------------------------------+
+|ProductID|ProductCategory|ProductPrice      |ingest_timestamp          |source_file                        |
++---------+---------------+------------------+--------------------------+-----------------------------------+
+|5874     |Smartphones    |312.94966810515353|2026-12-24 07:53:02.108531|consumer_electronics_sales_data.csv|
+|5875     |Smart Watches  |980.3894043187454 |2026-12-24 07:53:02.108531|consumer_electronics_sales_data.csv|
+|5876     |Tablets        |2606.718292835622 |2026-12-24 07:53:02.108531|consumer_electronics_sales_data.csv|
+|5877     |Smartphones    |870.3954502496597 |2026-12-24 07:53:02.108531|consumer_electronics_sales_data.csv|
+|5878     |Tablets        |1798.9558746776083|2026-12-24 07:53:02.108531|consumer_electronics_sales_data.csv|
++---------+---------------+------------------+--------------------------+-----------------------------------+
+only showing top 5 rows

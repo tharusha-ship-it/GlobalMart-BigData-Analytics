@@ -1,0 +1,25 @@
+Rows in Bronze:    9000
+Rows rejected:     0
+Rows in Silver:    9000
+Unique record_ids: 9000
++-------------+-----+
+|     category|count|
++-------------+-----+
+|   Headphones| 1738|
+|      Laptops| 1842|
+|Smart Watches| 1810|
+|  Smartphones| 1841|
+|      Tablets| 1769|
++-------------+-----+
+
+-RECORD 0---------------------------------------------------------------------------------------------------------
+ record_id        | consumer_electronics_sales_data.csv:5874                                                      
+ product_id       | 5874                                                                                          
+ category         | Smartphones                                                                                   
+ primary_metric   | 312.94966810515353                                                                            
+ secondary_metric | 1.0                                                                                           
+ target_label     | 0                                                                                             
+ scd_value        | 312.94966810515353                                                                            
+ event_timestamp  | 2026-01-01 00:00:00                                                                           
+ summary_context  | Other Brands product in Smartphones, priced at 312.95, with customer satisfaction 1 out of 5. 
+

@@ -1,0 +1,26 @@
+Rows in Silver:                9000
+Rows in product summary:       9000
+Most records for one product:  1
+Records counted by category:   9000
+Product summary (first 5 products)
++-------------+----------+------------+------------------+--------------------+--------------------+
+|category     |product_id|record_count|avg_primary_metric|avg_secondary_metric|positive_target_rate|
++-------------+----------+------------+------------------+--------------------+--------------------+
+|Smartphones  |5874      |1           |312.94966810515353|1.0                 |0.0                 |
+|Smart Watches|5875      |1           |980.3894043187454 |2.0                 |1.0                 |
+|Tablets      |5876      |1           |2606.718292835622 |5.0                 |1.0                 |
+|Smartphones  |5877      |1           |870.3954502496597 |3.0                 |1.0                 |
+|Tablets      |5878      |1           |1798.9558746776083|3.0                 |0.0                 |
++-------------+----------+------------+------------------+--------------------+--------------------+
+only showing top 5 rows
+Category summary (rounded for display)
++-------------+------------+---------+----------------+-----------+
+|category     |record_count|avg_price|avg_satisfaction|intent_rate|
++-------------+------------+---------+----------------+-----------+
+|Headphones   |1738        |1567.21  |3.0             |0.56       |
+|Laptops      |1842        |1522.45  |3.0             |0.547      |
+|Smart Watches|1810        |1538.93  |3.0             |0.581      |
+|Smartphones  |1841        |1479.3   |3.0             |0.583      |
+|Tablets      |1769        |1531.85  |2.99            |0.561      |
++-------------+------------+---------+----------------+-----------+
+

@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+data/bronze/
+tmp/
+data/silver/
+.DS_Store
+data/gold/

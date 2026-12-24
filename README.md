@@ -15,7 +15,7 @@ The coursework is organised into four phases:
 3. **Phase 3 — Operational Serving and Analytics:** Azure Cosmos DB, Azure Data Explorer (ADX) and a Streamlit dashboard.
 4. **Phase 4 — Applied ML and Generative AI:** AutoML classification, evidence-grounded LLM summarisation, content-safety checks and GitHub Actions.
 
-> **README status: Initial planning draft.** The coursework implementation and GitHub repository have not yet been created. Update this document as the work progresses, and describe components as completed only after they have been implemented and tested.
+> **README status: In progress.** The GitHub repository and folder structure exist. No phase has been implemented yet. Update this document as the work progresses, and describe components as completed only after they have been implemented and tested.
 
 ## 2. Student Information
 
@@ -45,6 +45,7 @@ The coursework is organised into four phases:
 | Columns | 9 |
 | Date accessed | 17 December 2026 |
 | Dataset licence | To be checked on the Kaggle dataset page before submission |
+| Nature of the data | Tagged "synthetic" by the publisher on Kaggle (to be confirmed on the page before submission) |
 
 The uploaded archive contained one CSV file. The CSV was inspected directly. It contains 9,000 data records and 9 columns.
 
@@ -135,10 +136,10 @@ Use `ProductPrice` as the ODD-track `scd_value` to demonstrate product price his
 
 ## 5. Repository Structure
 
-The following is a suggested structure based on the coursework submission requirements. Change names and paths to match the files that actually exist in your repository.
+The folders below have been created. Scripts will be added to them phase by phase.
 
 ```text
-GlobalMart-Analytics/
+GlobalMart-BigData-Analytics/
 ├── data/
 │   ├── raw/
 │   ├── silver/
@@ -147,15 +148,16 @@ GlobalMart-Analytics/
 ├── phase2_streaming/
 ├── phase3_serving/
 ├── phase4_mlops/
+├── evidence/
 ├── .github/
 │   └── workflows/
-│       └── evaluate.yml
-├── requirements.txt
+│       └── evaluate.yml      (to be added in Phase 4)
+├── requirements.txt          (to be added in Phase 1)
 ├── README.md
 └── .gitignore
 ```
 
-The repository should eventually include the scripts, SQL/KQL files, configuration examples and evidence required by the coursework. The repository has not been created yet, so this is a proposed structure, not a description of existing files. Do not commit credentials or generated cloud resources.
+The repository should eventually include the scripts, SQL/KQL files, configuration examples and evidence required by the coursework. Do not commit credentials or generated cloud resources.
 
 ## 6. Technologies and Services
 
@@ -179,8 +181,8 @@ List the technologies actually used in the submitted implementation. The coursew
 ### 7.1 Clone the repository
 
 ```bash
-git clone TO BE ADDED AFTER CREATING THE GITHUB REPOSITORY
-cd TO BE UPDATED AFTER CREATING THE REPOSITORY
+git clone https://github.com/tharusha-ship-it/GlobalMart-BigData-Analytics.git
+cd GlobalMart-BigData-Analytics
 ```
 
 ### 7.2 Create and activate a virtual environment
@@ -255,7 +257,7 @@ Provide a `.env.example` containing variable names and placeholder values only, 
 
 ## 10. Evidence and Demonstration Video
 
-**Repository URL:** Not created yet — add it after creating the GitHub repository
+**Repository URL:** https://github.com/tharusha-ship-it/GlobalMart-BigData-Analytics
 
 **Demonstration video:** Not available yet — add after recording the required demonstration
 
